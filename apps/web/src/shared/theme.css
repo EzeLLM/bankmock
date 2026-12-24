@@ -1,0 +1,119 @@
+/* MyDos design system — a dark neobank brand.
+   Navy base, "earth green" primary, gold for value highlights. */
+
+:root {
+  --navy-900: #070b16;
+  --navy-850: #0b1020;
+  --navy-800: #0f1526;
+  --navy-700: #151c33;
+  --navy-600: #1d2742;
+  --navy-500: #273353;
+  --line: #243049;
+  --line-soft: #1b2236;
+
+  --ink: #eef2fb;
+  --ink-2: #aeb9d4;
+  --ink-3: #6f7da3;
+
+  --green-400: #2fe29a;
+  --green-500: #23c58a;
+  --green-600: #1f9d7a;
+  --gold: #f0c05a;
+  --red: #ff5c6c;
+  --amber: #ffb02e;
+  --blue: #5b9dff;
+  --violet: #9d8cff;
+
+  --grad-brand: linear-gradient(135deg, #2fe29a, #1f9d7a);
+  --grad-card: linear-gradient(160deg, #19223d, #111830);
+  --grad-hero: linear-gradient(145deg, #1b8f6e 0%, #0f5f53 55%, #123a55 100%);
+
+  --radius: 18px;
+  --radius-lg: 26px;
+  --radius-sm: 12px;
+  --shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.8);
+  --shadow-soft: 0 8px 28px -18px rgba(0, 0, 0, 0.7);
+
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--navy-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-variant-ligatures: none;
+}
+
+/* Scrollbars (panel/oscar on desktop) */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--navy-600);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.3s ease both;
+}

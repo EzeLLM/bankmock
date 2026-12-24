@@ -1,0 +1,24 @@
+{
+  "name": "mydos-bank",
+  "private": true,
+  "type": "module",
+  "description": "MyDos Bank — Managing the trillions of earth. A cryptography class demo.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test 'packages/*/test/*.test.ts' 'apps/*/test/*.test.ts'",
+    "test:matrix": "node scripts/attack-matrix.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "server": "node apps/server/src/main.ts",
+    "oscar": "node apps/oscar/src/main.ts",
+    "web:dev": "pnpm --filter @mydos/web dev",
+    "web:build": "pnpm --filter @mydos/web build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2"
+  }
+}

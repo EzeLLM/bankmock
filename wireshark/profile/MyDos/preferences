@@ -1,0 +1,21 @@
+# MyDos Wireshark profile preferences.
+# Decode MyDos bodies even when Content-Type is absent: treat bank ports as HTTP.
+# (The Lua dissector registers on media type application/mydos+json; these ranges
+#  make the HTTP dissector pick up loopback traffic on the dev ports too.)
+http.tcp.port: 8080,9080,3000,9090,8090
+
+# L7 TLS 1.3: point this at the key log that the server writes with
+#   NODE_OPTIONS=--tls-keylog=/path/to/keylog.txt  (or SSLKEYLOGFILE).
+# Edit the path to match your Mac, then Wireshark decrypts the L7 capture.
+tls.keylog_file: /Users/USERNAME/mydos-keylog.txt
+
+# Show the custom MyDos columns in the packet list.
+gui.column.format:
+	"No.", "%m",
+	"Time", "%t",
+	"Source", "%s",
+	"Destination", "%d",
+	"Level", "%Cus:mydos.level_name:0:R",
+	"Op", "%Cus:mydos.op:0:R",
+	"Protocol", "%p",
+	"Info", "%i"

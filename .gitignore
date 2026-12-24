@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+pki/out/
+captures/
+*.pcapng
+*.pcap
+tls-keylog.txt
+.DS_Store
+test-results/
+*.deb

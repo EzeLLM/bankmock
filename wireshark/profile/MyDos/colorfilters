@@ -1,0 +1,9 @@
+# MyDos coloring rules. Copy this file into a Wireshark profile named "MyDos".
+# Format: @name@filter@[bg r,g,b 16-bit][fg r,g,b 16-bit]
+@Plaintext credential@mydos.passcode or mydos.level == 0@[65535,13107,13107][65535,65535,65535]
+@MyDos error / MAC fail@mydos.error.code@[51143,8738,8738][65535,65535,65535]
+@Weak / broken crypto (L1-L3)@mydos.level >= 1 and mydos.level <= 3@[65535,47545,30840][0,0,0]
+@Anonymous DH handshake@mydos.hs == "dh1" or mydos.hs == "dh2"@[65535,61166,38550][0,0,0]
+@Authenticated handshake (STS)@mydos.hs == "sts1" or mydos.hs == "sts2" or mydos.hs == "sts3" or mydos.hs == "sts4" or mydos.hs == "kex1" or mydos.hs == "kex2"@[42405,52685,65535][0,0,0]
+@Secure levels (L6-L7)@mydos.level >= 6@[42662,60138,45232][0,0,0]
+@MyDos (other)@mydos@[57568,61680,65535][0,0,0]

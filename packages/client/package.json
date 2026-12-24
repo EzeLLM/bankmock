@@ -1,0 +1,11 @@
+{
+  "name": "@mydos/client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@mydos/cryptolab": "workspace:*",
+    "@mydos/protocol": "workspace:*"
+  }
+}

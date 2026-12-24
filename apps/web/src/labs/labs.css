@@ -1,0 +1,190 @@
+/* MyDos crypto labs — the self-contained side demos. Projector-friendly, runs
+   entirely in the browser on @mydos/cryptolab. */
+
+.labs {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 100dvh;
+}
+.labs .nav {
+  background: var(--navy-900);
+  border-right: 1px solid var(--line);
+  padding: 20px 14px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+}
+.labs .nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.labs .nav .brand b {
+  font-size: 15px;
+}
+.labs .nav .brand .muted {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.labs .nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+.labs .nav button:hover {
+  background: var(--navy-800);
+}
+.labs .nav button.on {
+  background: var(--navy-700);
+  color: var(--ink);
+  font-weight: 600;
+}
+.labs .nav button .r {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.labs .content {
+  padding: 32px 40px 80px;
+  max-width: 960px;
+  overflow-y: auto;
+  height: 100dvh;
+}
+.labs h1 {
+  font-size: 26px;
+  margin: 0 0 4px;
+}
+.labs .sub {
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+.labs .ref {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.lab-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--grad-card);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+.lab-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.lab-card p {
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+.lab-card label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-right: 16px;
+  margin-bottom: 10px;
+}
+.lab-card input[type='text'],
+.lab-card input[type='number'],
+.lab-card select {
+  background: var(--navy-900);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 7px 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: var(--grad-brand);
+  color: #04120c;
+  font-weight: 700;
+  font-size: 13px;
+  margin: 2px 8px 2px 0;
+}
+.btn.ghost {
+  background: var(--navy-700);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.btn:disabled {
+  opacity: 0.5;
+}
+.out {
+  margin-top: 14px;
+  background: var(--navy-900);
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.out .good {
+  color: var(--green-400);
+}
+.out .bad {
+  color: var(--red);
+}
+.out .k {
+  color: var(--ink-3);
+}
+.out .hl {
+  color: var(--gold);
+}
+.tracebox {
+  max-height: 260px;
+  overflow: auto;
+}
+table.kv {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.kv td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line-soft);
+  font-family: var(--mono);
+}
+table.kv td:first-child {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.bar {
+  height: 14px;
+  border-radius: 7px;
+  background: var(--grad-brand);
+}
+.bar.slow {
+  background: linear-gradient(90deg, #ff5c6c, #c23a48);
+}
+.barrow {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 12px;
+}

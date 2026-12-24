@@ -1,0 +1,11 @@
+{
+  "name": "@mydos/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mydos/client": "workspace:*",
+    "@mydos/cryptolab": "workspace:*",
+    "@mydos/protocol": "workspace:*"
+  }
+}

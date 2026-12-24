@@ -1,0 +1,351 @@
+/* Oscar's console — the attacker. Same dark base as the panel, but a hostile
+   red accent so the class never mistakes it for the bank's own screens. */
+
+.oscar {
+  --accent: #ff5c6c;
+  --accent-dim: #c23a48;
+  display: grid;
+  grid-template-columns: 300px 1fr 400px;
+  gap: 1px;
+  background: var(--line-soft);
+  height: 100dvh;
+  overflow: hidden;
+}
+.oscar .col {
+  background: var(--navy-900);
+  overflow-y: auto;
+  padding: 18px 16px 48px;
+}
+.oscar .col.main {
+  background: var(--navy-850);
+}
+.oscar h2 {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin: 22px 0 10px;
+}
+.oscar h3 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.oscar .hint {
+  color: var(--ink-3);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.ohead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ohead .mask {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ff5c6c, #7a1420);
+  font-size: 18px;
+}
+.ohead b {
+  font-size: 15px;
+}
+.ohead .muted {
+  color: var(--ink-3);
+  font-size: 11px;
+}
+
+.target {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--navy-800);
+  font-size: 12px;
+}
+.target .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+.target .row span:first-child {
+  color: var(--ink-3);
+}
+
+/* Attack rule cards */
+.rule {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--navy-800);
+  transition: border-color 0.15s, background 0.15s;
+}
+.rule:hover {
+  border-color: var(--navy-500);
+}
+.rule.on {
+  border-color: var(--accent-dim);
+  background: linear-gradient(160deg, #2a1320, #140b16);
+}
+.rule .body {
+  flex: 1;
+  min-width: 0;
+}
+.rule .label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.rule .ref {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+.switch {
+  flex-shrink: 0;
+  width: 40px;
+  height: 22px;
+  border-radius: 22px;
+  background: var(--navy-600);
+  position: relative;
+  transition: background 0.15s;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition: transform 0.15s;
+}
+.switch.on {
+  background: var(--accent);
+}
+.switch.on::after {
+  transform: translateX(18px);
+}
+
+.btn-sm {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--navy-700);
+  font-size: 12px;
+  font-weight: 600;
+  width: 100%;
+  margin-bottom: 8px;
+}
+.btn-sm:hover {
+  border-color: var(--navy-500);
+}
+.btn-sm.danger {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+.btn-sm.go {
+  background: var(--accent);
+  color: #1a0608;
+  border-color: var(--accent);
+}
+
+.ctl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 13px;
+}
+.ctl input,
+.ctl select {
+  background: var(--navy-800);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  max-width: 150px;
+}
+.ctl input.mono {
+  font-family: var(--mono);
+}
+
+/* Intercept log */
+.main-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.main-head h1 {
+  font-size: 20px;
+  margin: 0;
+}
+.log {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ie {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--navy-500);
+  border-radius: 10px;
+  background: var(--navy-800);
+  padding: 10px 12px;
+  animation: fadeUp 0.2s ease both;
+}
+.ie.req {
+  border-left-color: var(--blue);
+}
+.ie.res {
+  border-left-color: var(--green-500);
+}
+.ie.info {
+  border-left-color: var(--ink-3);
+}
+.ie.fired {
+  border-left-color: var(--accent);
+  background: linear-gradient(160deg, #241019, #141019);
+}
+.ie .top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.ie .dir {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.ie .path {
+  font-family: var(--mono);
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.ie .t {
+  margin-left: auto;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-family: var(--mono);
+}
+.ie .summary {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.ie .tags {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ie .tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #1a0608;
+}
+.diff {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.diff pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: var(--navy-900);
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  padding: 8px;
+  max-height: 150px;
+  overflow: auto;
+}
+.diff .lab {
+  font-size: 10px;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.diff .after .lab {
+  color: var(--accent);
+}
+
+/* Right column: loot + workbench */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--navy-800);
+  padding: 13px 14px;
+  margin-bottom: 14px;
+}
+.loot {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+.loot .k {
+  color: var(--ink-3);
+}
+.loot .v {
+  color: var(--green-400);
+}
+.loot .steal {
+  color: var(--accent);
+  font-weight: 700;
+}
+.loot .empty {
+  color: var(--ink-3);
+  font-style: italic;
+  font-family: var(--font);
+}
+.result {
+  margin-top: 8px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--navy-900);
+  border: 1px solid var(--line-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  word-break: break-all;
+  line-height: 1.5;
+}
+.result.ok {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+textarea {
+  width: 100%;
+  background: var(--navy-900);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 8px;
+  resize: vertical;
+  min-height: 70px;
+}

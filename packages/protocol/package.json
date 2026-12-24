@@ -1,0 +1,15 @@
+{
+  "name": "@mydos/protocol",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@mydos/cryptolab": "workspace:*",
+    "@noble/ciphers": "^2.5.0",
+    "@noble/hashes": "^2.5.0"
+  }
+}

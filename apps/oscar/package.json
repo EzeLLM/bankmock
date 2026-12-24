@@ -1,0 +1,10 @@
+{
+  "name": "@mydos/oscar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mydos/cryptolab": "workspace:*",
+    "@mydos/protocol": "workspace:*"
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MyDos">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fe29a"/>
+      <stop offset="1" stop-color="#1f9d7a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0b1020"/>
+  <circle cx="256" cy="256" r="150" fill="none" stroke="url(#g)" stroke-width="20" opacity="0.5"/>
+  <!-- stylised globe meridians -->
+  <ellipse cx="256" cy="256" rx="70" ry="150" fill="none" stroke="url(#g)" stroke-width="14" opacity="0.5"/>
+  <line x1="106" y1="256" x2="406" y2="256" stroke="url(#g)" stroke-width="14" opacity="0.5"/>
+  <!-- upward trend: managing the trillions -->
+  <path d="M150 320 L228 250 L288 292 L372 188" fill="none" stroke="url(#g)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="372" cy="188" r="22" fill="#2fe29a"/>
+</svg>
